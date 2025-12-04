@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Info Explorer</title>
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card bg-dark fade-in">
+                    <div class="card-header">
+                        <h3 class="text-center mb-0">
+                            <i class="fa fa-cube"></i> Roblox Info Explorer
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="userForm" class="mb-4">
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="username" 
+                                       placeholder="Enter Roblox Username" required>
+                                <button class="btn btn-primary" type="submit">
+                                    <i class="fa fa-search"></i> Search
+                                </button>
+                            </div>
+                        </form>
+
+                        <div id="loading" class="text-center d-none">
+                            <div class="spinner-border" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+
+                        <div id="error" class="alert alert-danger d-none"></div>
+
+                        <div id="userInfo" class="d-none">
+                            <div class="card bg-dark border-0">
+                                <div class="card-header">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <h3 class="mb-0">
+                                            <span id="displayName"></span>
+                                            <small class="text-muted" id="username-display"></small>
+                                        </h3>
+                                        <span id="premium-badge" class="badge d-none">
+                                            <i class="fa fa-star"></i> Premium
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="card-body">
+                                    <div class="btn-group d-flex flex-wrap mb-4" role="group">
+                                        <button class="btn btn-outline-primary" data-section="basicInfo">
+                                            <i class="fa fa-info-circle"></i> Basic Info
+                                        </button>
+                                        <button class="btn btn-outline-primary" data-section="friends">
+                                            <i class="fa fa-users"></i> Friends
+                                        </button>
+                                        <button class="btn btn-outline-primary" data-section="limiteds">
+                                            <i class="fa fa-diamond"></i> Limiteds
+                                        </button>
+                                        <button class="btn btn-outline-primary" data-section="badges">
+                                            <i class="fa fa-trophy"></i> Badges
+                                        </button>
+                                        <button class="btn btn-outline-primary" data-section="groups">
+                                            <i class="fa fa-users"></i> Groups
+                                        </button>
+                                        <button class="btn btn-outline-primary" data-section="social">
+                                            <i class="fa fa-share-alt"></i> Social
+                                        </button>
+                                    </div>
+
+                                    <!-- Basic Info Section -->
+                                    <div id="basicInfo" class="info-section">
+                                        <div class="row g-4">
+                                            <div class="col-md-6">
+                                                <div class="card bg-dark h-100">
+                                                    <div class="card-body">
+                                                        <h5 class="card-title mb-3">User Information</h5>
+                                                        <p><i class="fa fa-calendar"></i> Created: <span id="createdAt" class="stat-value"></span></p>
+                                                        <p><i class="fa fa-users"></i> Friends: <span id="friendCount" class="stat-value"></span></p>
+                                                        <p><i class="fa fa-shield"></i> Status: <span id="status" class="stat-value"></span></p>
+                                                        <p><i class="fa fa-quote-left"></i> Description: <span id="description"></span></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="card bg-dark h-100">
+                                                    <div class="card-body">
+                                                        <h5 class="card-title mb-3">Activity Status</h5>
+                                                        <p><i class="fa fa-clock-o"></i> Last Online: <span id="lastOnline" class="stat-value"></span></p>
+                                                        <p><i class="fa fa-gamepad"></i> Presence: <span id="presence" class="stat-value"></span></p>
+                                                        <p><i class="fa fa-history"></i> Previous Names: <span id="previousNames"></span></p>
+                                                        <p><i class="fa fa-external-link"></i> Profile: <a id="profileLink" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">View Profile</a></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Friends Section -->
+                                    <div id="friends" class="info-section d-none">
+                                        <div class="card bg-dark">
+                                            <div class="card-body">
+                                                <h5 class="card-title mb-3"><i class="fa fa-users"></i> Friends List</h5>
+                                                <div id="friendsList" class="list-group list-group-flush"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Limiteds Section -->
+                                    <div id="limiteds" class="info-section d-none">
+                                        <div class="card bg-dark">
+                                            <div class="card-body">
+                                                <h5 class="card-title mb-3"><i class="fa fa-diamond"></i> Limited Items</h5>
+                                                <div class="row mb-4">
+                                                    <div class="col-md-6">
+                                                        <div class="card bg-dark">
+                                                            <div class="card-body">
+                                                                <p><i class="fa fa-money"></i> Total Value: <span id="totalValue" class="stat-value text-success"></span></p>
+                                                                <p><i class="fa fa-cube"></i> Total Items: <span id="totalItems" class="stat-value"></span></p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div id="valuableItems" class="list-group list-group-flush"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Badges Section -->
+                                    <div id="badges" class="info-section d-none">
+                                        <div class="card bg-dark">
+                                            <div class="card-body">
+                                                <h5 class="card-title mb-3"><i class="fa fa-trophy"></i> Recent Badges</h5>
+                                                <div id="badgesList" class="list-group list-group-flush"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Groups Section -->
+                                    <div id="groups" class="info-section d-none">
+                                        <div class="card bg-dark">
+                                            <div class="card-body">
+                                                <h5 class="card-title mb-3"><i class="fa fa-crown"></i> Owned Groups</h5>
+                                                <div id="ownedGroups" class="list-group list-group-flush"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Social Links Section -->
+                                    <div id="social" class="info-section d-none">
+                                        <div class="card bg-dark">
+                                            <div class="card-body">
+                                                <h5 class="card-title mb-3"><i class="fa fa-share-alt"></i> Social Links</h5>
+                                                <div id="socialLinks" class="list-group list-group-flush"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

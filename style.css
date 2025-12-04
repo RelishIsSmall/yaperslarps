@@ -1,0 +1,327 @@
+/* Base styles */
+:root {
+  --primary-gradient: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  --secondary-gradient: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --hover-transform: translateY(-2px);
+  --transition-speed: 0.3s;
+  --scale-hover: scale(1.02);
+}
+
+/* Card styling */
+.card {
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: skibidi(10px);
+    background: rgba(33, 37, 41, 0.95);
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: var(--hover-transform) var(--scale-hover);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    border-color: rgba(99, 102, 241, 0.3);
+}
+
+/* Header and titles */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+}
+
+.card-header {
+    background: var(--primary-gradient);
+    border-radius: 15px 15px 0 0;
+    padding: 1.5rem;
+    border-bottom: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-header::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 0%, rgba(255, 255, 255, 0.1) 100%);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+}
+
+.card:hover .card-header::after {
+    transform: translateX(100%);
+}
+
+.card-header h3 {
+    margin: 0;
+    color: white;
+    font-size: 1.5rem;
+    position: relative;
+}
+
+/* Section navigation */
+.btn-group {
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn-outline-primary {
+    border-radius: 12px;
+    padding: 0.75rem 1.25rem;
+    transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+    border-width: 2px;
+    font-weight: 500;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-outline-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--primary-gradient);
+    opacity: 0;
+    transition: opacity var(--transition-speed) ease;
+    z-index: -1;
+}
+
+.btn-outline-primary:hover {
+    transform: var(--hover-transform);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+    color: white;
+    border-color: transparent;
+}
+
+.btn-outline-primary:hover::before {
+    opacity: 1;
+}
+
+.btn-outline-primary.active {
+    background: var(--primary-gradient);
+    border-color: transparent;
+    color: white;
+    transform: var(--hover-transform);
+}
+
+/* List items and content */
+.list-group-item {
+    border-left: none;
+    border-right: none;
+    padding: 1rem;
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.1);
+    transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: center;
+}
+
+.list-group-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    transform: var(--scale-hover);
+    z-index: 1;
+}
+
+/* Input styling */
+.input-group {
+    box-shadow: var(--card-shadow);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all var(--transition-speed) ease;
+}
+
+.input-group:focus-within {
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+    transform: var(--scale-hover);
+}
+
+.form-control {
+    border: none;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    transition: background var(--transition-speed) ease;
+}
+
+.form-control:focus {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.input-group .btn {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    background: var(--primary-gradient);
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.input-group .btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent 0%, rgba(255, 255, 255, 0.2) 100%);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+}
+
+.input-group .btn:hover::after {
+    transform: translateX(100%);
+}
+
+/* Loading animation */
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+    color: #6366f1;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg) scale(1.1);
+    }
+}
+
+/* Section transitions */
+.info-section {
+    transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.info-section.d-none {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+}
+
+/* Badges and status indicators */
+.badge {
+    padding: 0.5em 1em;
+    font-weight: 500;
+    border-radius: 9999px;
+    transition: all var(--transition-speed) ease;
+}
+
+.badge:hover {
+    transform: var(--scale-hover);
+}
+
+#premium-badge {
+    background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+    animation: shine 2s infinite;
+}
+
+@keyframes shine {
+    0% { filter: brightness(1); }
+    50% { filter: brightness(1.2); }
+    100% { filter: brightness(1); }
+}
+
+/* Stats and numbers */
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #6366f1;
+    transition: color var(--transition-speed) ease;
+}
+
+.stat-value:hover {
+    color: #4f46e5;
+}
+
+/* Icons */
+.fa {
+    width: 1.25em;
+    text-align: center;
+    margin-right: 0.5rem;
+    transition: transform var(--transition-speed) ease;
+}
+
+.btn:hover .fa,
+.list-group-item:hover .fa {
+    transform: scale(1.2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .btn-group {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-group .btn {
+        width: 100%;
+        margin: 0.25rem 0;
+    }
+
+    .card-header {
+        padding: 1rem;
+    }
+
+    .card-header h3 {
+        font-size: 1.25rem;
+    }
+}
+
+/* Dark theme enhancements */
+[data-bs-theme="dark"] {
+    --bs-body-bg: #0f172a;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.fade-in {
+    animation: fadeIn var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Additional hover effects */
+.list-group-item .btn-sm {
+    opacity: 0.8;
+    transform: translateX(10px);
+    transition: all var(--transition-speed) ease;
+}
+
+.list-group-item:hover .btn-sm {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Error alert animation */
+.alert {
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-10px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
